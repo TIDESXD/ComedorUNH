@@ -39,7 +39,6 @@ import javax.swing.table.JTableHeader;
 public class ComedorUNHGUI extends JFrame {
     private static final long serialVersionUID = 1L;
 
-    // Paleta moderna con degradados suaves
     private static final Color SIDEBAR_TOP = new Color(15, 23, 42);
     private static final Color SIDEBAR_BOTTOM = new Color(28, 43, 74);
     private static final Color SIDEBAR_HOVER = new Color(41, 63, 102);
@@ -70,18 +69,15 @@ public class ComedorUNHGUI extends JFrame {
     private final ArrayList<RoundedButton> navButtons = new ArrayList<>();
     private int navActiva = 0;
 
-    // Labels dinamicos del Dashboard
     private JLabel lblTotalEst, lblEnCola, lblTotalHoy;
     private JLabel lblDesayunos, lblAlmuerzos, lblCenas;
     private JLabel lblSiguienteCola, lblColaBadge;
 
-    // Tablas
     private DefaultTableModel modeloEstudiantes;
     private DefaultTableModel modeloCola;
     private DefaultTableModel modeloHistorial;
     private JTable tablaEstudiantes;
 
-    // Inputs
     private JTextField txtCod, txtNom, txtCar, txtBuscarEst, txtCodCola;
     private JComboBox<String> cmbBeneficio, cmbTurno;
 
@@ -107,13 +103,11 @@ public class ComedorUNHGUI extends JFrame {
         activarNav(0);
     }
 
-    // ==================== BARRA LATERAL CON DEGRADADO ====================
     private JPanel crearSidebar() {
         GradientPanel sidebar = new GradientPanel(SIDEBAR_TOP, SIDEBAR_BOTTOM);
         sidebar.setLayout(new BorderLayout());
         sidebar.setPreferredSize(new Dimension(248, 0));
 
-        // Marca superior
         JPanel brand = new JPanel();
         brand.setOpaque(false);
         brand.setLayout(new BoxLayout(brand, BoxLayout.Y_AXIS));
@@ -145,7 +139,6 @@ public class ComedorUNHGUI extends JFrame {
         brand.add(Box.createVerticalStrut(3));
         brand.add(lblSub);
 
-        // Menu de navegacion
         JPanel menu = new JPanel();
         menu.setOpaque(false);
         menu.setLayout(new BoxLayout(menu, BoxLayout.Y_AXIS));
@@ -166,7 +159,6 @@ public class ComedorUNHGUI extends JFrame {
         menu.add(Box.createVerticalStrut(8));
         menu.add(crearNavBtn("  Historial y Reporte", "HISTORIAL", 3));
 
-        // Pie de barra lateral
         JPanel footerWrap = new JPanel(new BorderLayout());
         footerWrap.setOpaque(false);
         footerWrap.setBorder(new EmptyBorder(14, 14, 18, 14));
@@ -243,11 +235,9 @@ public class ComedorUNHGUI extends JFrame {
         }
     }
 
-    // ==================== 1. PANEL PRINCIPAL ====================
     private JPanel crearPanelDashboard() {
         JPanel panel = crearBasePanel("Panel Principal", "Resumen en tiempo real del Comedor Universitario UNH");
 
-        // Banner de bienvenida con degradado
         GradientPanel hero = new GradientPanel(new Color(37, 99, 235), new Color(30, 58, 138), 18);
         hero.setLayout(new BorderLayout(16, 0));
         hero.setBorder(new EmptyBorder(22, 26, 22, 26));
@@ -282,7 +272,6 @@ public class ComedorUNHGUI extends JFrame {
         panel.add(hero);
         panel.add(Box.createVerticalStrut(20));
 
-        // Tarjetas KPI
         JPanel gridCards = new JPanel(new GridLayout(1, 3, 18, 0));
         gridCards.setOpaque(false);
         gridCards.setMaximumSize(new Dimension(Integer.MAX_VALUE, 132));
@@ -298,8 +287,6 @@ public class ComedorUNHGUI extends JFrame {
 
         panel.add(gridCards);
         panel.add(Box.createVerticalStrut(20));
-
-        // Tarjeta de desglose por turno
         RoundedPanel cardTurnos = crearCard("Distribucion de Raciones de Hoy (" + hoy + ")");
         JPanel gridTurnos = new JPanel(new GridLayout(1, 3, 14, 0));
         gridTurnos.setOpaque(false);
@@ -333,8 +320,6 @@ public class ComedorUNHGUI extends JFrame {
         panel.add(Box.createVerticalGlue());
         return panel;
     }
-
-    // ==================== 2. ESTUDIANTES ====================
     private JPanel crearPanelEstudiantes() {
         JPanel panel = crearBasePanel("Gestion de Estudiantes", "Registra, busca o elimina alumnos del sistema");
 
@@ -414,8 +399,6 @@ public class ComedorUNHGUI extends JFrame {
         panel.add(cardTabla);
         return panel;
     }
-
-    // ==================== 3. COLA FIFO ====================
     private JPanel crearPanelCola() {
         JPanel panel = crearBasePanel("Cola de Atencion (FIFO)", "El primero en llegar es el primero en recibir su comida");
 
@@ -423,7 +406,6 @@ public class ComedorUNHGUI extends JFrame {
         topRow.setOpaque(false);
         topRow.setMaximumSize(new Dimension(Integer.MAX_VALUE, 150));
         topRow.setAlignmentX(Component.LEFT_ALIGNMENT);
-
         RoundedPanel cardAdd = crearCard("Agregar Estudiante a la Fila");
         JPanel rowAdd = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 14));
         rowAdd.setOpaque(false);
@@ -435,7 +417,6 @@ public class ComedorUNHGUI extends JFrame {
         rowAdd.add(txtCodCola);
         rowAdd.add(btnEncolar);
         cardAdd.add(rowAdd);
-
         RoundedPanel cardAtender = crearCard("Atender Siguiente en Turno");
         lblSiguienteCola = new JLabel("Siguiente: (cola vacia)");
         lblSiguienteCola.setFont(new Font("Segoe UI", Font.BOLD, 14));
@@ -479,8 +460,6 @@ public class ComedorUNHGUI extends JFrame {
         panel.add(cardListaCola);
         return panel;
     }
-
-    // ==================== 4. HISTORIAL ====================
     private JPanel crearPanelHistorial() {
         JPanel panel = crearBasePanel("Historial de Comidas", "Registro de todas las raciones entregadas en el comedor");
 
@@ -512,8 +491,6 @@ public class ComedorUNHGUI extends JFrame {
         panel.add(cardHist);
         return panel;
     }
-
-    // ==================== ACCIONES ====================
     private void accionRegistrarEstudiante() {
         String cod = txtCod.getText().trim();
         String nom = txtNom.getText().trim();
@@ -680,8 +657,6 @@ public class ComedorUNHGUI extends JFrame {
             modeloEstudiantes.addRow(new Object[]{e.getCodigo(), e.getNombre(), e.getCarrera(), e.getTipoBeneficio()});
         }
     }
-
-    // ==================== HELPERS DE ESTILO ====================
     private JPanel crearBasePanel(String titulo, String subtitulo) {
         JPanel p = new JPanel();
         p.setLayout(new BoxLayout(p, BoxLayout.Y_AXIS));
@@ -831,8 +806,6 @@ public class ComedorUNHGUI extends JFrame {
         };
         tabla.setDefaultRenderer(Object.class, renderer);
     }
-
-    // ==================== COMPONENTES PERSONALIZADOS ====================
     private static class RoundedPanel extends JPanel {
         private static final long serialVersionUID = 1L;
         private final int radius;

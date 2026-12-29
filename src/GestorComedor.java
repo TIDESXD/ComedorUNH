@@ -11,8 +11,6 @@ import org.neodatis.odb.impl.core.query.criteria.CriteriaQuery;
 public class GestorComedor {
     private final String ARCHIVO_BD = "comedor.neodatis";
     private final Queue<String> colaAtencion = new LinkedList<>();
-
-    // Guardar un estudiante nuevo
     public boolean registrarEstudiante(Estudiante est) {
         if (buscarEstudiante(est.getCodigo()) != null) {
             return false;
@@ -26,8 +24,6 @@ public class GestorComedor {
             if (odb != null) odb.close();
         }
     }
-
-    // Buscar estudiante por su codigo
     public Estudiante buscarEstudiante(String codigo) {
         ODB odb = null;
         try {
@@ -42,8 +38,6 @@ public class GestorComedor {
             if (odb != null) odb.close();
         }
     }
-
-    // Eliminar estudiante por codigo
     public boolean eliminarEstudiante(String codigo) {
         ODB odb = null;
         try {
@@ -60,8 +54,6 @@ public class GestorComedor {
             if (odb != null) odb.close();
         }
     }
-
-    // Listar todos usando un ArrayList
     public ArrayList<Estudiante> listarEstudiantes() {
         ArrayList<Estudiante> lista = new ArrayList<>();
         ODB odb = null;
@@ -76,23 +68,16 @@ public class GestorComedor {
         }
         return lista;
     }
-
-    // Verificar si ya esta en la cola
     public boolean estaEnCola(String codigo) {
         return colaAtencion.contains(codigo);
     }
-
-    // Agregar estudiante a la cola del comedor (FIFO)
     public void encolarEstudiante(String codigo) {
         colaAtencion.add(codigo);
     }
 
-    // Ver quien sigue primero sin sacarlo de la cola
     public String verSiguienteEnCola() {
         return colaAtencion.peek();
     }
-
-    // Obtener copia de la cola para mostrarla en pantalla
     public ArrayList<String> obtenerCola() {
         return new ArrayList<>(colaAtencion);
     }
@@ -100,8 +85,6 @@ public class GestorComedor {
     public int cantidadEnCola() {
         return colaAtencion.size();
     }
-
-    // Verificar si el estudiante ya comio en ese turno y fecha
     public boolean yaComioEnTurno(String codigo, String turno, String fecha) {
         ODB odb = null;
         try {
@@ -120,8 +103,6 @@ public class GestorComedor {
             if (odb != null) odb.close();
         }
     }
-
-    // Atender al primero de la cola y guardar su asistencia
     public String atenderSiguiente(String turno, String fecha) {
         if (colaAtencion.isEmpty()) {
             return null;
@@ -137,8 +118,6 @@ public class GestorComedor {
         }
         return codigo;
     }
-
-    // Ver historial de comidas
     public ArrayList<RegistroComida> listarRegistros() {
         ArrayList<RegistroComida> lista = new ArrayList<>();
         ODB odb = null;
@@ -153,8 +132,6 @@ public class GestorComedor {
         }
         return lista;
     }
-
-    // Contar cuantos comieron por turno en una fecha: [0]=Desayuno, [1]=Almuerzo, [2]=Cena
     public int[] contarPorTurno(String fecha) {
         int[] conteo = new int[3];
         ODB odb = null;
@@ -174,8 +151,6 @@ public class GestorComedor {
         }
         return conteo;
     }
-
-    // Vaciar la cola y borrar solo las comidas del dia (conserva estudiantes)
     public void resetearAtencionDia(String fecha) {
         colaAtencion.clear();
         ODB odb = null;
@@ -196,8 +171,6 @@ public class GestorComedor {
             if (odb != null) odb.close();
         }
     }
-
-    // Borrar absolutamente todo: cola, registros y estudiantes
     public void resetearTodo() {
         colaAtencion.clear();
         ODB odb = null;

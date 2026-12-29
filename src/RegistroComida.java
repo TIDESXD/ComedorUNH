@@ -1,6 +1,6 @@
 public class RegistroComida {
     private String codigoEstudiante;
-    private String turno; // Desayuno, Almuerzo o Cena
+    private String turno; 
     private String fecha;
 
     public RegistroComida(String codigoEstudiante, String turno, String fecha) {

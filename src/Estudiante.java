@@ -2,7 +2,7 @@ public class Estudiante {
     private String codigo;
     private String nombre;
     private String carrera;
-    private String tipoBeneficio; // Regular o Beca
+    private String tipoBeneficio; 
 
     public Estudiante(String codigo, String nombre, String carrera, String tipoBeneficio) {
         this.codigo = codigo;
